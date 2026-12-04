@@ -193,10 +193,12 @@ class SdcpClient {
 
   // ---- Comandos de alto nível -------------------------------------------
 
-  Future<void> startPrint(String filename) =>
-      // Formato do exemplo da documentação OpenCentauri. Se o firmware
-      // exigir o caminho completo, experimentar '/local/$filename'.
-      send(128, {'Filename': filename, 'StartLayer': 0});
+  /// Confirmado (V1.4.49): é preciso o caminho completo '/local/...'.
+  /// Só com o nome do ficheiro, o firmware bloqueia o ecrã em vez de dar erro.
+  Future<void> startPrint(String filename) => send(128, {
+        'Filename': filename.startsWith('/') ? filename : '/local/$filename',
+        'StartLayer': 0,
+      });
   Future<void> pause() => send(129);
   Future<void> stop() => send(130);
   Future<void> resume() => send(131);

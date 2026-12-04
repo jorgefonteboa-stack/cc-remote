@@ -319,7 +319,10 @@
 
   function startPrint(name) {
     if (!confirm(`Imprimir "${name}"?\nConfirma que a mesa está limpa.`)) return;
-    act(128, { Filename: name, StartLayer: 0 }, 'Impressão iniciada: ' + name);
+    // A CC1 lista e abre os ficheiros pelo caminho completo (/local/...).
+    // Só com o nome, o firmware V1.4.49 bloqueia em vez de dar erro.
+    const path = name.startsWith('/') ? name : '/local/' + name;
+    act(128, { Filename: path, StartLayer: 0 }, 'Impressão iniciada: ' + name);
   }
 
   // ---------- Upload ----------
